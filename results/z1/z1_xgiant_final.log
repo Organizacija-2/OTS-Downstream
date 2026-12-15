@@ -1,0 +1,442 @@
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+max_bandwidth of XGPON: 9.9 Gbps
+datarate(Gbps),metro,49.5Gbps,core,49.5Gbps,lastmile,49.5Gbps,perApplication,100Mbps
+xgponIpbase:10.0.0.0, oltNetMask:255.0.0.0
+olt addr: 10.0.0.1
+onu 0 addr:10.0.0.2
+onu 1 addr:10.0.0.3
+onu 2 addr:10.0.0.4
+onu 3 addr:10.0.0.5
+onu 4 addr:10.0.0.6
+queue size at OLT for a 5ms max delay: 49500
+Connecting ONU 0 to device downstream statistics 
+		UP/DOWNSTREAM ONU-ID = 0	ALLOC-ID = 1024	UP-PORT-ID= 1024	DOWN-PORT-ID = 2048	TCONT-1
+		UP/DOWNSTREAM ONU-ID = 0	ALLOC-ID = 2048	UP-PORT-ID= 2048	DOWN-PORT-ID = 2048	TCONT-2
+		UP/DOWNSTREAM ONU-ID = 0	ALLOC-ID = 3072	UP-PORT-ID= 3072	DOWN-PORT-ID = 2048	TCONT-3
+		UP/DOWNSTREAM ONU-ID = 0	ALLOC-ID = 4096	UP-PORT-ID= 4096	DOWN-PORT-ID = 2048	TCONT-4
+Connecting ONU 1 to device downstream statistics 
+		UP/DOWNSTREAM ONU-ID = 1	ALLOC-ID = 1025	UP-PORT-ID= 1025	DOWN-PORT-ID = 2049	TCONT-1
+		UP/DOWNSTREAM ONU-ID = 1	ALLOC-ID = 2049	UP-PORT-ID= 2049	DOWN-PORT-ID = 2049	TCONT-2
+		UP/DOWNSTREAM ONU-ID = 1	ALLOC-ID = 3073	UP-PORT-ID= 3073	DOWN-PORT-ID = 2049	TCONT-3
+		UP/DOWNSTREAM ONU-ID = 1	ALLOC-ID = 4097	UP-PORT-ID= 4097	DOWN-PORT-ID = 2049	TCONT-4
+Connecting ONU 2 to device downstream statistics 
+		UP/DOWNSTREAM ONU-ID = 2	ALLOC-ID = 1026	UP-PORT-ID= 1026	DOWN-PORT-ID = 2050	TCONT-1
+		UP/DOWNSTREAM ONU-ID = 2	ALLOC-ID = 2050	UP-PORT-ID= 2050	DOWN-PORT-ID = 2050	TCONT-2
+		UP/DOWNSTREAM ONU-ID = 2	ALLOC-ID = 3074	UP-PORT-ID= 3074	DOWN-PORT-ID = 2050	TCONT-3
+		UP/DOWNSTREAM ONU-ID = 2	ALLOC-ID = 4098	UP-PORT-ID= 4098	DOWN-PORT-ID = 2050	TCONT-4
+Connecting ONU 3 to device downstream statistics 
+		UP/DOWNSTREAM ONU-ID = 3	ALLOC-ID = 1027	UP-PORT-ID= 1027	DOWN-PORT-ID = 2051	TCONT-1
+		UP/DOWNSTREAM ONU-ID = 3	ALLOC-ID = 2051	UP-PORT-ID= 2051	DOWN-PORT-ID = 2051	TCONT-2
+		UP/DOWNSTREAM ONU-ID = 3	ALLOC-ID = 3075	UP-PORT-ID= 3075	DOWN-PORT-ID = 2051	TCONT-3
+		UP/DOWNSTREAM ONU-ID = 3	ALLOC-ID = 4099	UP-PORT-ID= 4099	DOWN-PORT-ID = 2051	TCONT-4
+Connecting ONU 4 to device downstream statistics 
+		UP/DOWNSTREAM ONU-ID = 4	ALLOC-ID = 1028	UP-PORT-ID= 1028	DOWN-PORT-ID = 2052	TCONT-1
+		UP/DOWNSTREAM ONU-ID = 4	ALLOC-ID = 2052	UP-PORT-ID= 2052	DOWN-PORT-ID = 2052	TCONT-2
+		UP/DOWNSTREAM ONU-ID = 4	ALLOC-ID = 3076	UP-PORT-ID= 3076	DOWN-PORT-ID = 2052	TCONT-3
+		UP/DOWNSTREAM ONU-ID = 4	ALLOC-ID = 4100	UP-PORT-ID= 4100	DOWN-PORT-ID = 2052	TCONT-4
+
+===========================================================================================
+100,ms,ONU,0,total-downstream-thisOnu,3540000,Bytes
+100,ms,ONU,1,total-downstream-thisOnu,3540000,Bytes
+100,ms,ONU,2,total-downstream-thisOnu,3540000,Bytes
+100,ms,ONU,3,total-downstream-thisOnu,3540000,Bytes
+100,ms,ONU,4,total-downstream-thisOnu,3540000,Bytes
+100,ms,total-downstream-allOnus,17700000
+200,ms,ONU,0,total-downstream-thisOnu,7358775,Bytes
+200,ms,ONU,1,total-downstream-thisOnu,7358775,Bytes
+200,ms,ONU,2,total-downstream-thisOnu,7358775,Bytes
+200,ms,ONU,3,total-downstream-thisOnu,7358775,Bytes
+200,ms,ONU,4,total-downstream-thisOnu,7358775,Bytes
+200,ms,total-downstream-allOnus,36793875
+300,ms,ONU,0,total-downstream-thisOnu,11181975,Bytes
+300,ms,ONU,1,total-downstream-thisOnu,11181975,Bytes
+300,ms,ONU,2,total-downstream-thisOnu,11181975,Bytes
+300,ms,ONU,3,total-downstream-thisOnu,11181975,Bytes
+300,ms,ONU,4,total-downstream-thisOnu,11181975,Bytes
+300,ms,total-downstream-allOnus,55909875
+400,ms,ONU,0,total-downstream-thisOnu,15005175,Bytes
+400,ms,ONU,1,total-downstream-thisOnu,15005175,Bytes
+400,ms,ONU,2,total-downstream-thisOnu,15005175,Bytes
+400,ms,ONU,3,total-downstream-thisOnu,15005175,Bytes
+400,ms,ONU,4,total-downstream-thisOnu,15005175,Bytes
+400,ms,total-downstream-allOnus,75025875
+500,ms,ONU,0,total-downstream-thisOnu,18828375,Bytes
+500,ms,ONU,1,total-downstream-thisOnu,18828375,Bytes
+500,ms,ONU,2,total-downstream-thisOnu,18828375,Bytes
+500,ms,ONU,3,total-downstream-thisOnu,18828375,Bytes
+500,ms,ONU,4,total-downstream-thisOnu,18828375,Bytes
+500,ms,total-downstream-allOnus,94141875
+600,ms,ONU,0,total-downstream-thisOnu,22651575,Bytes
+600,ms,ONU,1,total-downstream-thisOnu,22651575,Bytes
+600,ms,ONU,2,total-downstream-thisOnu,22651575,Bytes
+600,ms,ONU,3,total-downstream-thisOnu,22651575,Bytes
+600,ms,ONU,4,total-downstream-thisOnu,22651575,Bytes
+600,ms,total-downstream-allOnus,113257875
+700,ms,ONU,0,total-downstream-thisOnu,26474775,Bytes
+700,ms,ONU,1,total-downstream-thisOnu,26474775,Bytes
+700,ms,ONU,2,total-downstream-thisOnu,26474775,Bytes
+700,ms,ONU,3,total-downstream-thisOnu,26474775,Bytes
+700,ms,ONU,4,total-downstream-thisOnu,26474775,Bytes
+700,ms,total-downstream-allOnus,132373875
+800,ms,ONU,0,total-downstream-thisOnu,30297975,Bytes
+800,ms,ONU,1,total-downstream-thisOnu,30297975,Bytes
+800,ms,ONU,2,total-downstream-thisOnu,30297975,Bytes
+800,ms,ONU,3,total-downstream-thisOnu,30297975,Bytes
+800,ms,ONU,4,total-downstream-thisOnu,30297975,Bytes
+800,ms,total-downstream-allOnus,151489875
+900,ms,ONU,0,total-downstream-thisOnu,34116750,Bytes
+900,ms,ONU,1,total-downstream-thisOnu,34116750,Bytes
+900,ms,ONU,2,total-downstream-thisOnu,34116750,Bytes
+900,ms,ONU,3,total-downstream-thisOnu,34116750,Bytes
+900,ms,ONU,4,total-downstream-thisOnu,34116750,Bytes
+900,ms,total-downstream-allOnus,170583750
+1000,ms,ONU,0,total-downstream-thisOnu,37939950,Bytes
+1000,ms,ONU,1,total-downstream-thisOnu,37939950,Bytes
+1000,ms,ONU,2,total-downstream-thisOnu,37939950,Bytes
+1000,ms,ONU,3,total-downstream-thisOnu,37939950,Bytes
+1000,ms,ONU,4,total-downstream-thisOnu,37939950,Bytes
+1000,ms,total-downstream-allOnus,189699750
+1100,ms,ONU,0,total-downstream-thisOnu,41763150,Bytes
+1100,ms,ONU,1,total-downstream-thisOnu,41763150,Bytes
+1100,ms,ONU,2,total-downstream-thisOnu,41763150,Bytes
+1100,ms,ONU,3,total-downstream-thisOnu,41763150,Bytes
+1100,ms,ONU,4,total-downstream-thisOnu,41763150,Bytes
+1100,ms,total-downstream-allOnus,208815750
+1200,ms,ONU,0,total-downstream-thisOnu,45586350,Bytes
+1200,ms,ONU,1,total-downstream-thisOnu,45586350,Bytes
+1200,ms,ONU,2,total-downstream-thisOnu,45586350,Bytes
+1200,ms,ONU,3,total-downstream-thisOnu,45586350,Bytes
+1200,ms,ONU,4,total-downstream-thisOnu,45586350,Bytes
+1200,ms,total-downstream-allOnus,227931750
+1300,ms,ONU,0,total-downstream-thisOnu,49409550,Bytes
+1300,ms,ONU,1,total-downstream-thisOnu,49409550,Bytes
+1300,ms,ONU,2,total-downstream-thisOnu,49409550,Bytes
+1300,ms,ONU,3,total-downstream-thisOnu,49409550,Bytes
+1300,ms,ONU,4,total-downstream-thisOnu,49409550,Bytes
+1300,ms,total-downstream-allOnus,247047750
+1400,ms,ONU,0,total-downstream-thisOnu,53232750,Bytes
+1400,ms,ONU,1,total-downstream-thisOnu,53232750,Bytes
+1400,ms,ONU,2,total-downstream-thisOnu,53232750,Bytes
+1400,ms,ONU,3,total-downstream-thisOnu,53232750,Bytes
+1400,ms,ONU,4,total-downstream-thisOnu,53232750,Bytes
+1400,ms,total-downstream-allOnus,266163750
+1500,ms,ONU,0,total-downstream-thisOnu,57055950,Bytes
+1500,ms,ONU,1,total-downstream-thisOnu,57055950,Bytes
+1500,ms,ONU,2,total-downstream-thisOnu,57055950,Bytes
+1500,ms,ONU,3,total-downstream-thisOnu,57055950,Bytes
+1500,ms,ONU,4,total-downstream-thisOnu,57055950,Bytes
+1500,ms,total-downstream-allOnus,285279750
+1600,ms,ONU,0,total-downstream-thisOnu,60874725,Bytes
+1600,ms,ONU,1,total-downstream-thisOnu,60874725,Bytes
+1600,ms,ONU,2,total-downstream-thisOnu,60874725,Bytes
+1600,ms,ONU,3,total-downstream-thisOnu,60874725,Bytes
+1600,ms,ONU,4,total-downstream-thisOnu,60874725,Bytes
+1600,ms,total-downstream-allOnus,304373625
+1700,ms,ONU,0,total-downstream-thisOnu,64697925,Bytes
+1700,ms,ONU,1,total-downstream-thisOnu,64697925,Bytes
+1700,ms,ONU,2,total-downstream-thisOnu,64697925,Bytes
+1700,ms,ONU,3,total-downstream-thisOnu,64697925,Bytes
+1700,ms,ONU,4,total-downstream-thisOnu,64697925,Bytes
+1700,ms,total-downstream-allOnus,323489625
+1800,ms,ONU,0,total-downstream-thisOnu,68521125,Bytes
+1800,ms,ONU,1,total-downstream-thisOnu,68521125,Bytes
+1800,ms,ONU,2,total-downstream-thisOnu,68521125,Bytes
+1800,ms,ONU,3,total-downstream-thisOnu,68521125,Bytes
+1800,ms,ONU,4,total-downstream-thisOnu,68521125,Bytes
+1800,ms,total-downstream-allOnus,342605625
+1900,ms,ONU,0,total-downstream-thisOnu,72344325,Bytes
+1900,ms,ONU,1,total-downstream-thisOnu,72344325,Bytes
+1900,ms,ONU,2,total-downstream-thisOnu,72344325,Bytes
+1900,ms,ONU,3,total-downstream-thisOnu,72344325,Bytes
+1900,ms,ONU,4,total-downstream-thisOnu,72344325,Bytes
+1900,ms,total-downstream-allOnus,361721625
+2000,ms,ONU,0,total-downstream-thisOnu,76167525,Bytes
+2000,ms,ONU,1,total-downstream-thisOnu,76167525,Bytes
+2000,ms,ONU,2,total-downstream-thisOnu,76167525,Bytes
+2000,ms,ONU,3,total-downstream-thisOnu,76167525,Bytes
+2000,ms,ONU,4,total-downstream-thisOnu,76167525,Bytes
+2000,ms,total-downstream-allOnus,380837625
+2100,ms,ONU,0,total-downstream-thisOnu,76256025,Bytes
+2100,ms,ONU,1,total-downstream-thisOnu,76256025,Bytes
+2100,ms,ONU,2,total-downstream-thisOnu,76256025,Bytes
+2100,ms,ONU,3,total-downstream-thisOnu,76256025,Bytes
+2100,ms,ONU,4,total-downstream-thisOnu,76256025,Bytes
+2100,ms,total-downstream-allOnus,381280125
+
+========== FLOWMONITOR STATISTIKA ==========
+
+Flow ID: 1
+Source IP: 171.0.0.1
+Destination IP: 173.0.0.2
+Destination port: 9002
+TCONT: T2
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46327 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 2
+Source IP: 171.0.0.1
+Destination IP: 173.0.0.2
+Destination port: 9003
+TCONT: T3
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46469 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 3
+Source IP: 171.0.0.1
+Destination IP: 173.0.0.2
+Destination port: 9004
+TCONT: T4
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.4661 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 4
+Source IP: 171.0.1.1
+Destination IP: 173.0.1.2
+Destination port: 9002
+TCONT: T2
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46351 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 5
+Source IP: 171.0.1.1
+Destination IP: 173.0.1.2
+Destination port: 9003
+TCONT: T3
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46493 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 6
+Source IP: 171.0.1.1
+Destination IP: 173.0.1.2
+Destination port: 9004
+TCONT: T4
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46635 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 7
+Source IP: 171.0.2.1
+Destination IP: 173.0.2.2
+Destination port: 9002
+TCONT: T2
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46374 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 8
+Source IP: 171.0.2.1
+Destination IP: 173.0.2.2
+Destination port: 9003
+TCONT: T3
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46517 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 9
+Source IP: 171.0.2.1
+Destination IP: 173.0.2.2
+Destination port: 9004
+TCONT: T4
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46659 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 10
+Source IP: 171.0.3.1
+Destination IP: 173.0.3.2
+Destination port: 9002
+TCONT: T2
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46398 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 11
+Source IP: 171.0.3.1
+Destination IP: 173.0.3.2
+Destination port: 9003
+TCONT: T3
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.4654 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 12
+Source IP: 171.0.3.1
+Destination IP: 173.0.3.2
+Destination port: 9004
+TCONT: T4
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46683 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 13
+Source IP: 171.0.4.1
+Destination IP: 173.0.4.2
+Destination port: 9002
+TCONT: T2
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46422 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 14
+Source IP: 171.0.4.1
+Destination IP: 173.0.4.2
+Destination port: 9003
+TCONT: T3
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46564 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+Flow ID: 15
+Source IP: 171.0.4.1
+Destination IP: 173.0.4.2
+Destination port: 9004
+TCONT: T4
+Tx packets: 17233
+Rx packets: 17233
+Lost packets (FlowMonitor): 0
+Loss: 0 %
+Throughput: 101.762 Mbps
+Mean delay: 3.46707 ms
+Mean jitter: 0.0170031 ms
+P95 delay: 3.6 ms
+P99 delay: 3.6 ms
+
+========== XG-PON DEVICE STATISTIKA ==========
+
+OLT statistika:
+Offered bytes: 381280125
+Queue dropped bytes: 0
+Passed to XGPON bytes: 381280125
+
+ONU 0 statistika:
+Offered bytes: 0
+Queue dropped bytes: 0
+Passed to XGPON bytes: 0
+
+ONU 1 statistika:
+Offered bytes: 0
+Queue dropped bytes: 0
+Passed to XGPON bytes: 0
+
+ONU 2 statistika:
+Offered bytes: 0
+Queue dropped bytes: 0
+Passed to XGPON bytes: 0
+
+ONU 3 statistika:
+Offered bytes: 0
+Queue dropped bytes: 0
+Passed to XGPON bytes: 0
+
+ONU 4 statistika:
+Offered bytes: 0
+Queue dropped bytes: 0
+Passed to XGPON bytes: 0
+
+========== PACKETSINK STATISTIKA ==========
+Sink 0 | Received bytes: 24936151
+Sink 1 | Received bytes: 24936151
+Sink 2 | Received bytes: 24936151
+Sink 3 | Received bytes: 24936151
+Sink 4 | Received bytes: 24936151
+Sink 5 | Received bytes: 24936151
+Sink 6 | Received bytes: 24936151
+Sink 7 | Received bytes: 24936151
+Sink 8 | Received bytes: 24936151
+Sink 9 | Received bytes: 24936151
+Sink 10 | Received bytes: 24936151
+Sink 11 | Received bytes: 24936151
+Sink 12 | Received bytes: 24936151
+Sink 13 | Received bytes: 24936151
+Sink 14 | Received bytes: 24936151
+Total application bytes: 374042265

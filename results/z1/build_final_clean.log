@@ -1,0 +1,6 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object contrib/xgpon/CMakeFiles/xgpon.dir/model/xgpon-onu-net-device.cc.o
+[2/3] Building CXX object contrib/xgpon/CMakeFiles/xgpon.dir/helper/xgpon-id-allocator-speed.cc.o
+[3/3] Linking CXX shared library /home/etftk/ns-3.49/build/lib/libns3.49-xgpon-optimized.so
+Finished executing the following commands:
+/usr/bin/cmake --build /home/etftk/ns-3.49/cmake-cache -j 3
