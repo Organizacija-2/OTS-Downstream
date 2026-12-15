@@ -1,4 +1,3 @@
-# OTS-Downstream
 # XG-PON downstream: kapacitet, kašnjenje i raspodjela opsega
 
 Projekat iz predmeta Optički telekomunikacioni sistemi (Grupa 1), Elektrotehnički fakultet u Sarajevu, Odsjek za telekomunikacije.
@@ -9,15 +8,13 @@ Cilj je analiza performansi downstream linka XG-PON mreže (ITU-T G.987) u simul
 
 | Zadatak | Opis | Status |
 |---|---|---|
-| Z1 | Prilagođavanje modula za ns-3.49 i provjera | U toku |
+| Z1 | Prilagođavanje modula za ns-3.49 i provjera | Završen |
 | Z2 | Teorijski downstream kapacitet | Planirano |
 | Z3 | Propusnost i gubitak u zavisnosti od opterećenja | Planirano |
 | Z4 | Kašnjenje i jitter | Planirano |
 | Z5 | Raspodjela opsega između ONU-a | Planirano |
 | Z6 | Utjecaj broja ONU-a | Planirano |
 | Z7 | Utjecaj veličine paketa | Planirano |
-
-U okviru Z1 modul i primjer su kompajlirani za ns-3.49, a dodani su FlowMonitor i ispis brojača OLT i ONU uređaja. U toku je analiza odbačenih bajta koje brojači prijavljuju na ONU uređajima.
 
 ## Simulacijski model
 
@@ -34,12 +31,12 @@ serveri ── router ── OLT ══ XG-PON ══ ONU i ── korisnik i   
 
 | Direktorij | Sadržaj |
 |---|---|
-| `src/` | C++ kod simulacijskih scenarija |
-| `patches/` | Izmjene originalnog XG-PON modula |
-| `scripts/` | Skripte za pokretanje i obradu rezultata |
-| `results/` | Izlazi simulacija i parametri scenarija |
-| `figures/` | Grafikoni i dijagrami |
-| `docs/` | Dokumentacija i izvještaj |
+| `src/xgpon/` | Prilagođeni XG-PON modul i primjer |
+| `patches/ns349.patch` | Sve izmjene u odnosu na originalni modul |
+| `scripts/` | Instalacija, pokretanje i obrada rezultata |
+| `results/z1/` | Logovi i CSV datoteke |
+| `figures/z1/` | Grafikoni |
+| `docs/` | Postavka i dokumentacija |
 
 ## Instalacija
 
@@ -47,14 +44,16 @@ Okruženje: Ubuntu Linux.
 
 ```bash
 sudo apt update
-sudo apt install git g++ python3 cmake ninja-build build-essential
+sudo apt install git g++ python3 python3-matplotlib cmake ninja-build build-essential
 
-git clone https://gitlab.com/nsnam/ns-3-dev.git -b ns-3.49 ns-3.49
-cd ns-3.49
-git clone https://github.com/ajerikko/xgpon4ns3-v3.git contrib/xgpon
+git clone https://github.com/akuldija1/OTS-Downstream.git
+cd OTS-Downstream
+bash scripts/setup.sh
 ```
 
-Originalni modul pisan je za ns-3.35 i ne kompajlira se na ns-3.49 bez izmjena opisanih u nastavku.
+Skripta preuzima ns-3.49 u `~/ns-3.49` (ili u `NS3_DIR`), kopira modul u `contrib/xgpon` i kompajlira simulator.
+
+Osnova modula je [xgpon4ns3-v3](https://github.com/ajerikko/xgpon4ns3-v3), commit `e6ddfeafafe61e8f50586bbd53a59d88a00b9f2d`.
 
 ## Prilagođavanje za ns-3.49
 
@@ -66,6 +65,17 @@ Originalni modul pisan je za ns-3.35 i ne kompajlira se na ns-3.49 bez izmjena o
 | Izvorne datoteke modula | Poređenja `Ptr<T>` sa `0` zamijenjena sa `nullptr` | Operatori `==` i `!=` sa cijelim brojem više ne postoje |
 | `model/xgpon-queue.cc` | `MakeEnumAccessor<XgponQueue::XgponQueueMode>(...)` | Potrebno je eksplicitno navesti enumeracijski tip |
 | `examples/xgpon-dba-udp-example.cc` | `addr.SetTos(p)` zamijenjeno sa `onOff.SetAttribute("Tos", UintegerValue(p))` | `InetSocketAddress` više nema `SetTos()` |
+
+## Funkcionalne ispravke
+
+Odvojene su od API prilagodbi jer mijenjaju ponašanje originalnog koda.
+
+| Datoteka | Izmjena |
+|---|---|
+| `examples/xgpon-dba-udp-example.cc` | Downstream odredište je adresa korisnika, `GetAddress(1)` umjesto `GetAddress(0)` |
+| `helper/xgpon-id-allocator-speed.cc` | Downstream XGEM port se određuje iz odredišne IP adrese |
+
+U primjeru je `APP_STOP` postavljen na 2 s, a dodan je i ispis `PacketSink` statistike.
 
 ## Proširenja primjera
 
@@ -85,15 +95,13 @@ Originalni modul pisan je za ns-3.35 i ne kompajlira se na ns-3.49 bez izmjena o
 
 ## Pokretanje
 
-Iz direktorija `ns-3.49`, nakon prilagođavanja:
-
 ```bash
-./ns3 configure -d optimized --enable-examples
-./ns3 build
-./ns3 run "xgpon-dba-udp-example --PrintHelp"
-./ns3 run "xgpon-dba-udp-example --traffic-direction=downstream --upstreamDBA=RoundRobin --app-rate=100Mbps" > z1_roundrobin.log 2>&1
-./ns3 run "xgpon-dba-udp-example --traffic-direction=downstream --upstreamDBA=Xgiant --app-rate=100Mbps" > z1_xgiant.log 2>&1
+bash scripts/run_z1.sh
+python3 scripts/obrada_z1.py
+python3 scripts/grafici_z1.py
 ```
+
+`run_z1.sh` pokreće svaki scenarij dva puta i provjerava da su izlazi identični.
 
 | Parametar | Vrijednosti |
 |---|---|
@@ -102,6 +110,22 @@ Iz direktorija `ns-3.49`, nakon prilagođavanja:
 | `--app-rate` | Brzina svakog toka, npr. `500Mbps` |
 
 Konstante `nOnus`, `APP_STOP`, `PacketSize`, `assuredBwValue`, `nonAssuredBwValue` i `bestEffortBwValue` mijenjaju se u `.cc` datoteci, nakon čega je potreban ponovni build.
+
+## Rezultati Z1
+
+5 ONU, downstream, 100 Mbps po toku, 2 s saobraćaja.
+
+| | RoundRobin | Xgiant |
+|---|---|---|
+| Broj tokova | 5 | 15 |
+| Propusnost po toku (IP) | 101,762 Mbps | 101,762 Mbps |
+| Srednje kašnjenje | oko 3,46 ms | oko 3,47 ms |
+| Gubitak | 0 % | 0 % |
+| Primljeno na aplikacijskom sloju | 124 680 755 B | 374 042 265 B |
+
+Xgiant prenosi tri puta više podataka jer svaki ONU ima tri toka (T2, T3, T4), a RoundRobin jedan (T4). Opterećenje je u oba slučaja daleko ispod kapaciteta, pa su propusnost i kašnjenje po toku praktično jednaki.
+
+![Ukupna propusnost](figures/z1/ukupna_propustnost.png)
 
 ## Literatura
 
