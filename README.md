@@ -46,7 +46,7 @@ Okruženje: Ubuntu Linux.
 sudo apt update
 sudo apt install git g++ python3 python3-matplotlib cmake ninja-build build-essential
 
-git clone https://github.com/akuldija1/OTS-Downstream.git
+git clone https://github.com/Organizacija-2/OTS-Downstream.git
 cd OTS-Downstream
 bash scripts/setup.sh
 ```
