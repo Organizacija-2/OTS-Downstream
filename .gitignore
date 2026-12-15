@@ -1,0 +1,30 @@
+# Kompajlirani fajlovi i CMake
+build/
+cmake-cache/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.so
+*.a
+*.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Privremeni rezultati simulacija
+*.pcap
+*.pcapng
+*.tr
+
+# Razvojna okruženja
+.vscode/
+.idea/
+
+# Privremeni fajlovi
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
