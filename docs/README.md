@@ -8,3 +8,11 @@ Sadržaj direktorija obuhvata:
 - opis realizovanih izmjena;
 - analizu i interpretaciju rezultata;
 - projektnu dokumentaciju i izvještaje.
+
+## Opći zahtjevi projekta
+
+Svi zadaci koriste `--traffic-direction=downstream` i
+`APP_STOP = 2`, osim ako nije drugačije navedeno.
+
+Svaki od navedenih parametara je potrebno testirati i
+diskutovati za šta se koristi u simulacijskom okruženju.
