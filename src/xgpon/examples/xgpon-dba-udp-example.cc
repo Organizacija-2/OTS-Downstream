@@ -45,6 +45,8 @@
 #include <ctime>
 #include <iostream>
 #include <fstream>
+#include <iomanip>
+#include <sstream>
 
 #include "ns3/core-module.h"
 #include "ns3/network-module.h"
@@ -62,6 +64,8 @@
 #include "ns3/xgpon-channel.h"
 #include "ns3/xgpon-onu-net-device.h"
 #include "ns3/xgpon-olt-net-device.h"
+#include "ns3/xgpon-phy.h"
+#include "ns3/xgpon-xgem-header.h"
 
 #include "ns3/xgpon-module.h"
 
@@ -150,11 +154,15 @@ main (int argc, char *argv[])
       One can look at the relevant implemenation files of RoundRobin and Xgiant to see the difference in implementations between a non-QoS aware and QoS-aware DBAs.
   */
   
+  bool z2Capacity = false;
   CommandLine cmd;
   //COMMAND LINE OPTIONS FOR THE USER TO OVERRIDE THE DEFAULT OPTIONS ABOVE
   cmd.AddValue ("traffic-direction", "The direction of the traffic flow in XGPON (values: downstream, upstream)", traffic_direction);
   cmd.AddValue ("upstreamDBA", "DBA to be used for XGPON upstream; a simple RoundRobin is used for downstream (values: RoundRobin, Giant, Ebu, Xgiant, XgiantDeficit, XgiantProp)", upstream_dba);
   cmd.AddValue("app-rate", "Datarate of an application traffice source (values: 10Mbps, 1Gbps, 254kbps, etc)", per_app_rate);
+  cmd.AddValue("z2-capacity",
+             "Prikaz teorijskog downstream kapaciteta",
+             z2Capacity);
   cmd.Parse (argc, argv);
 
   std::string xgponDba = "ns3::XgponOltDbaEngine";
@@ -256,6 +264,131 @@ main (int argc, char *argv[])
   
   //0: olt; i (>0): onu
   NetDeviceContainer xgponDevices = xgponHelper.Install (xgponNodes);
+  
+  // Z2 - Teorijski downstream kapacitet
+if (z2Capacity)
+{
+    Ptr<XgponOltNetDevice> z2Olt =
+        DynamicCast<XgponOltNetDevice>(xgponDevices.Get(0));
+
+    Ptr<XgponPhy> phy = z2Olt->GetXgponPhy();
+
+    // Parametri fizickog sloja
+    uint64_t lineRate = phy->GetDsLinkRate();
+    uint64_t frameTimeNs = phy->GetDsFrameSlotSize();
+
+    uint32_t psbSize = phy->GetDsPsbSize();
+    uint32_t fecBlockSize = phy->GetDsFecBlockSize();
+    uint32_t fecDataSize = phy->GetDsFecBlockDataSize();
+
+    // Broj bajtova po fizickom okviru
+    uint64_t frameBytes =
+        lineRate * frameTimeNs / 1000000000ULL;
+
+    // Uklanjanje sinhronizacijskog bloka
+    uint64_t bytesAfterPsb = frameBytes - psbSize;
+
+    // Uklanjanje FEC redundanse
+    uint64_t xgtcBytes =
+        bytesAfterPsb * fecDataSize / fecBlockSize;
+
+    // Vrijednost koju vraca postojeci XG-PON modul
+    uint32_t modelXgtcBytes = phy->GetXgtcDsFrameSize();
+
+    // Velicine paketa prema Z1 scenariju
+    uint32_t udpPayload = 1447;
+    uint32_t udpHeader = 8;
+    uint32_t ipHeader = 20;
+
+    uint32_t xgemHeader =
+        XgponXgemHeader::XGPON_XGEM_HEADER_LENGTH;
+
+    uint32_t ipPacket =
+        udpPayload + udpHeader + ipHeader;
+
+    uint32_t xgemPacket =
+        ipPacket + xgemHeader;
+
+    // Efikasnosti
+    double fecEfficiency =
+        static_cast<double>(fecDataSize) / fecBlockSize;
+
+    double xgemEfficiency =
+        static_cast<double>(ipPacket) / xgemPacket;
+
+    // Trajanje okvira u sekundama
+    double frameTime = frameTimeNs / 1e9;
+
+    // Kapaciteti u Gbit/s
+    double lineCapacity = lineRate * 8.0 / 1e9;
+
+    double xgtcCapacity =
+        xgtcBytes * 8.0 / frameTime / 1e9;
+
+    double ipCapacity =
+        xgtcCapacity * xgemEfficiency;
+
+    double appCapacity =
+        xgtcCapacity *
+        static_cast<double>(udpPayload) / xgemPacket;
+
+    // Ispis rezultata
+    std::ostringstream out;
+
+    out << std::fixed << std::setprecision(6);
+
+    out << "\n========== Z2: TEORIJSKI KAPACITET ==========\n";
+
+    out << "Linijska brzina: "
+        << lineCapacity << " Gbit/s\n";
+
+    out << "Trajanje okvira: "
+        << frameTimeNs / 1000.0 << " us\n";
+
+    out << "Bajti po okviru: "
+        << frameBytes << " B\n";
+
+    out << "PSB: "
+        << psbSize << " B\n";
+
+    out << "Bajti nakon PSB: "
+        << bytesAfterPsb << " B\n";
+
+    out << "FEC blok: RS("
+        << fecBlockSize << "," << fecDataSize << ")\n";
+
+    out << "FEC efikasnost: "
+        << fecEfficiency * 100 << " %\n";
+
+    out << "XGTC bajti - proracun: "
+        << xgtcBytes << " B\n";
+
+    out << "XGTC bajti - model: "
+        << modelXgtcBytes << " B\n";
+
+    out << "Provjera proracuna: "
+        << (xgtcBytes == modelXgtcBytes ? "PASS" : "FAIL")
+        << "\n";
+
+    out << "XGEM zaglavlje: "
+        << xgemHeader << " B\n";
+
+    out << "XGEM efikasnost: "
+        << xgemEfficiency * 100 << " %\n";
+
+    out << "XGTC kapacitet: "
+        << xgtcCapacity << " Gbit/s\n";
+
+    out << "Korisni IP kapacitet: "
+        << ipCapacity << " Gbit/s\n";
+
+    out << "Korisni aplikacijski kapacitet: "
+        << appCapacity << " Gbit/s\n";
+
+    out << "============================================\n";
+
+    std::cout << out.str();
+}
 
   //////////////////////////////////////////SETTING UP OTHER P2P LINKS IN THE NETWORK
   //ARCHITECTURE:
